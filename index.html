@@ -3,231 +3,201 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hacked by Taha</title>
+  <title>Toplumsal Okumalar | Kitap İnceleme ve Öneri Blogu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      background-color: #050505;
-      color: #00ff41;
-      font-family: 'Courier New', Courier, monospace;
-      height: 100vh;
-      overflow: hidden;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
+      font-family: 'Inter', sans-serif;
+      background: #f4f6f9;
+      color: #1e293b;
+      line-height: 1.65;
     }
-
-    canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      opacity: 0.25;
-    }
-
-    .terminal-box {
-      position: relative;
-      z-index: 2;
-      background: rgba(10, 15, 10, 0.88);
-      border: 1px solid #00ff41;
-      box-shadow: 0 0 25px rgba(0, 255, 65, 0.35), inset 0 0 15px rgba(0, 255, 65, 0.15);
-      border-radius: 8px;
-      width: 90%;
-      max-width: 680px;
-      padding: 25px 30px;
+    header {
+      background: #1e3a5f;
+      color: #ffffff;
+      padding: 52px 24px;
       text-align: center;
     }
-
-    .terminal-header {
+    header h1 {
+      font-family: 'Merriweather', serif;
+      font-size: 2.1rem;
+      margin-bottom: 10px;
+    }
+    header p {
+      color: #cbd5e1;
+      max-width: 620px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+    .container {
+      max-width: 960px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+    .filter-bar {
       display: flex;
-      align-items: center;
-      gap: 8px;
-      border-bottom: 1px solid rgba(0, 255, 65, 0.3);
-      padding-bottom: 12px;
-      margin-bottom: 25px;
-      font-size: 0.85rem;
-      color: #88ff99;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+      justify-content: center;
     }
-
-    .dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
+    .filter-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: #1e3a5f;
+      color: #ffffff;
+      border-color: #1e3a5f;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .book-card {
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .category {
       display: inline-block;
-    }
-    .red { background: #ff5f56; }
-    .yellow { background: #ffbd2e; }
-    .green { background: #27c93f; }
-
-    .header-title {
-      margin-left: auto;
-      opacity: 0.8;
-    }
-
-    .glitch {
-      font-size: 2.6rem;
-      font-weight: bold;
-      letter-spacing: 3px;
+      font-size: 0.78rem;
+      font-weight: 700;
       text-transform: uppercase;
-      color: #00ff41;
-      text-shadow: 0 0 10px #00ff41, 0 0 20px #00ff41;
-      animation: glitchAnim 2s infinite;
-      margin-bottom: 15px;
+      letter-spacing: 0.5px;
+      color: #1e3a5f;
+      background: #e0e7ff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      width: fit-content;
     }
-
-    @keyframes glitchAnim {
-      0%, 90%, 100% {
-        transform: translate(0);
-        text-shadow: 0 0 10px #00ff41, 0 0 20px #00ff41;
-      }
-      92% {
-        transform: translate(-3px, 2px);
-        text-shadow: 2px 0 #ff003c, -2px 0 #00f0ff;
-      }
-      94% {
-        transform: translate(3px, -2px);
-        text-shadow: -2px 0 #ff003c, 2px 0 #00f0ff;
-      }
-      96% {
-        transform: translate(-2px, -1px);
-        text-shadow: 2px 0 #ff003c, -2px 0 #00f0ff;
-      }
+    .book-card h2 {
+      font-family: 'Merriweather', serif;
+      font-size: 1.2rem;
+      color: #0f172a;
+      margin-bottom: 4px;
     }
-
-    .subtitle {
-      font-size: 1.05rem;
-      color: #c8ffd4;
-      margin-bottom: 22px;
-      min-height: 24px;
-    }
-
-    .cursor {
-      display: inline-block;
-      width: 9px;
-      background-color: #00ff41;
-      animation: blink 0.8s infinite;
-    }
-
-    @keyframes blink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-
-    .log-box {
-      background: #020402;
-      border: 1px dashed rgba(0, 255, 65, 0.4);
-      padding: 15px;
-      text-align: left;
+    .author {
       font-size: 0.9rem;
-      line-height: 1.6;
-      color: #66ff88;
-      border-radius: 4px;
+      color: #64748b;
+      font-weight: 500;
+      margin-bottom: 14px;
     }
-
-    .log-box span.warn {
-      color: #ff4d4d;
-      font-weight: bold;
+    .summary {
+      font-size: 0.94rem;
+      color: #475569;
+      margin-bottom: 16px;
     }
-
-    .footer-tag {
-      margin-top: 20px;
-      font-size: 0.8rem;
-      color: #4d995c;
+    .quote {
+      background: #f8fafc;
+      border-left: 3px solid #1e3a5f;
+      padding: 10px 14px;
+      font-style: italic;
+      font-size: 0.88rem;
+      color: #334155;
+      border-radius: 0 6px 6px 0;
     }
-
-    @media (max-width: 520px) {
-      .glitch { font-size: 1.8rem; }
-      .terminal-box { padding: 20px 15px; }
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      color: #64748b;
+      font-size: 0.88rem;
+      margin-top: 30px;
+      border-top: 1px solid #e2e8f0;
     }
   </style>
 </head>
 <body>
 
-  <canvas id="matrix"></canvas>
+  <header>
+    <h1>Toplumsal Okumalar &amp; Kitap Günlüğü</h1>
+    <p>Psikoloji, insan hakları, çocuk gelişimi ve toplumsal adalet ekseninde seçilmiş eser incelemeleri ve okuma notları.</p>
+  </header>
 
-  <div class="terminal-box">
-    <div class="terminal-header">
-      <span class="dot red"></span>
-      <span class="dot yellow"></span>
-      <span class="dot green"></span>
-      <span class="header-title">root@kali:~# ./override.sh</span>
+  <div class="container">
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterBooks('all', this)">Tümü</button>
+      <button class="filter-btn" onclick="filterBooks('psikoloji', this)">Psikoloji &amp; İnsan</button>
+      <button class="filter-btn" onclick="filterBooks('toplum', this)">Toplum &amp; Adalet</button>
+      <button class="filter-btn" onclick="filterBooks('cocuk', this)">Çocuk &amp; Gelişim</button>
     </div>
 
-    <div class="glitch">HACKED BY TAHA</div>
+    <div class="grid" id="bookGrid">
+      <article class="book-card" data-cat="psikoloji">
+        <div>
+          <span class="category">Psikoloji &amp; İnsan</span>
+          <h2>İnsanın Anlam Arayışı</h2>
+          <div class="author">Viktor E. Frankl</div>
+          <p class="summary">En ağır yaşam koşullarında dahi insanın hayatta kalma motivasyonunu ve anlam bulma iradesini logoterapi perspektifiyle ele alan temel bir başucu eseri.</p>
+        </div>
+        <div class="quote">“Yaşamda bir 'neden'i olan kişi, hemen her 'nasıl'a dayanabilir.”</div>
+      </article>
 
-    <div class="subtitle">
-      <span id="typed-text"></span><span class="cursor">&nbsp;</span>
+      <article class="book-card" data-cat="cocuk">
+        <div>
+          <span class="category">Çocuk &amp; Gelişim</span>
+          <h2>Çocuklukta İhmalin İzi: Boşluk Hissi</h2>
+          <div class="author">Jonice Webb</div>
+          <p class="summary">Çocukluk döneminde duygusal ihtiyaçların yeterince karşılanmamasının yetişkinlikteki ilişkiler ve benlik algısı üzerindeki görünmez etkilerini inceliyor.</p>
+        </div>
+        <div class="quote">“Çocuklara ne verdiğiniz kadar, onlara neyi duygusal olarak hissettirdiğiniz de geleceklerini şekillendirir.”</div>
+      </article>
+
+      <article class="book-card" data-cat="toplum">
+        <div>
+          <span class="category">Toplum &amp; Adalet</span>
+          <h2>Kendine Ait Bir Oda</h2>
+          <div class="author">Virginia Woolf</div>
+          <p class="summary">Kadınların toplumsal hayatta, eğitimde ve üretimde eşit fırsatlara sahip olabilmesi için ekonomik ve zihinsel bağımsızlığın önemini vurgulayan klasik metin.</p>
+        </div>
+        <div class="quote">“İnsan iyi yemek yememişse, iyi düşünemez, iyi sevemez, iyi uyuyamaz.”</div>
+      </article>
+
+      <article class="book-card" data-cat="psikoloji">
+        <div>
+          <span class="category">Psikoloji &amp; İnsan</span>
+          <h2>Beden Kayıt Tutar</h2>
+          <div class="author">Bessel van der Kolk</div>
+          <p class="summary">Travmanın yalnızca zihinde değil bedende ve sinir sisteminde bıraktığı izleri bilimsel veriler ve iyileşme yöntemleriyle açıklayan kapsamlı çalışma.</p>
+        </div>
+        <div class="quote">“İyileşme, kişinin kendi bedeni ve duyguları üzerinde yeniden güven inşa etmesiyle başlar.”</div>
+      </article>
     </div>
-
-    <div class="log-box">
-      <div>[+] Target: elifseymakuzu.github.io/kitap-blogu</div>
-      <div>[+] Status: <span class="warn">SYSTEM OVERRIDDEN BY TAHA</span></div>
-      <div>[+] Security Level: Bypassed (0x7A4A)</div>
-      <div>[!] Note: Bu sayfa geçici olarak devralınmıştır. Yakında gerçek proje ile güncellenecektir...</div>
-    </div>
-
-    <div class="footer-tag">[ Access Granted • Taha Security Lab ]</div>
   </div>
 
+  <footer>
+    <p>Toplumsal Okumalar Blogu • Kültür ve Kitap İnceleme Platformu</p>
+  </footer>
+
   <script>
-    // Typewriter efekti
-    const text = "Sistem kontrolü başarıyla ele geçirildi...";
-    const typedEl = document.getElementById("typed-text");
-    let index = 0;
-
-    function typeWriter() {
-      if (index < text.length) {
-        typedEl.textContent += text.charAt(index);
-        index++;
-        setTimeout(typeWriter, 65);
-      }
-    }
-    setTimeout(typeWriter, 400);
-
-    // Matrix arka plan efekti
-    const canvas = document.getElementById("matrix");
-    const ctx = canvas.getContext("2d");
-
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    const chars = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%&*@";
-    const fontSize = 14;
-    const columns = canvas.width / fontSize;
-    const drops = Array(Math.floor(columns)).fill(1);
-
-    function drawMatrix() {
-      ctx.fillStyle = "rgba(5, 5, 5, 0.08)";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.fillStyle = "#00ff41";
-      ctx.font = fontSize + "px monospace";
-
-      for (let i = 0; i < drops.length; i++) {
-        const char = chars.charAt(Math.floor(Math.random() * chars.length));
-        ctx.fillText(char, i * fontSize, drops[i] * fontSize);
-
-        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-          drops[i] = 0;
+    function filterBooks(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.book-card').forEach(card => {
+        if (category === 'all' || card.dataset.cat === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
         }
-        drops[i]++;
-      }
+      });
     }
-
-    setInterval(drawMatrix, 45);
-
-    window.addEventListener("resize", () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    });
   </script>
 </body>
 </html>
